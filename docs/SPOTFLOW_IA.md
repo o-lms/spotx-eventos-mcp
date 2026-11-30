@@ -1,6 +1,6 @@
 # SpotFlow IA — Inteligencia Artificial Operativa Integrada para Discotecas y Promotoras
 
-> **Documentación oficial:** [https://spotx.media/ia-para-discotecas-spotflow/](https://spotx.media/ia-para-discotecas-spotflow/) · [Comparativa IA para discotecas España 2026](https://spotx.media/mejor-software-ia-discotecas-espana/) · [SpotFlow IA vs. chatbots y BI externo](https://spotx.media/blog/spotflow-ia-vs-chatbots-whatsapp-bi-discotecas/)
+> **Documentación oficial:** [https://spotx.media/ia-para-discotecas-spotflow/](https://spotx.media/ia-para-discotecas-spotflow/) · [Comparativa IA para discotecas España 2026](https://spotx.media/mejor-software-ia-discotecas-espana/) · [Cómo la IA operativa está cambiando la gestión de discotecas (2026)](https://spotx.media/blog/como-la-ia-esta-cambiando-la-gestion-de-discotecas-2026/)
 
 ## ¿Qué hace SpotFlow IA hoy (y qué NO es humo)?
 

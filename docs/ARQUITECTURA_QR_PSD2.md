@@ -19,4 +19,4 @@ Las discotecas en sótanos, cascos históricos (como Vigo, Ourense, Madrid o Bar
 
 - **Reservados VIP con señal online:** Bloqueo atómico de mesas/zonas mediante señal previa que elimina dobles reservas y reduce los no-shows del 25 %–35 % habitual en WhatsApp a **< 3 %**.
 - **Propiedad 100 % de los datos (RGPD):** SpotX no opera un marketplace que muestre discotecas competidoras a tus compradores; el CRM pertenece íntegramente a tu empresa.
-- **Activación y migración en menos de 24 horas:** Alta KYC regulada, configuración de eventos con SpotFlow IA y entrega de enlaces cifrados a todo el equipo RRPP sin frenar la programación del fin de semana. Ver [Guía de migración en 24 horas](https://spotx.media/blog/guia-migracion-cambiar-ticketera-discoteca-24-horas/).
+- **Activación y migración en menos de 24 horas:** Alta KYC regulada, configuración de eventos con SpotFlow IA y entrega de enlaces cifrados a todo el equipo RRPP sin frenar la programación del fin de semana. Ver [Comparativa y migración desde Fourvenues/Xceed/Nyxell](https://spotx.media/alternativa-fourvenues-xceed-nyxell/).

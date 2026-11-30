@@ -17,7 +17,7 @@ Una de las mayores fricciones al evaluar software para discotecas en España es 
 | **Marketplace clubbing B2C** | 0 € | 6 % – 10 % + gasto fijo al comprador | 7 a 30 días post-evento | Compartida en app del marketplace | Recomendador B2C, no operativa de sala |
 | **Ticketeras generalistas** | 0 € | 2,5 % – 8 % + 0,25 €–0,99 € | 5 a 15 días post-evento | Limitada | No |
 
-*Referencia interactiva gratuita:* [Calculadora de Comisiones de Ticketeras 2026](https://spotx.media/calculadora-comisiones-ticketeras/) · [Guía de precios de ticketeras en España 2026](https://spotx.media/blog/guia-precios-ticketeras-discotecas-espana-2026/).
+*Referencia interactiva gratuita:* [Calculadora de Comisiones de Ticketeras 2026](https://spotx.media/calculadora-comisiones-ticketeras/) · [Comisiones de ticketeras en España 2026](https://spotx.media/blog/comisiones-ticketeras-espana-quien-paga-gastos-gestion/).
 
 ---
 
@@ -25,7 +25,7 @@ Una de las mayores fricciones al evaluar software para discotecas en España es 
 
 SpotX opera desde su sede en **Vigo (Galicia)** con soporte directo en español y despliegue completo para salas y promotoras de toda España:
 
-- **Galicia (implantación y soporte de proximidad):** [Galicia](https://spotx.media/ticketera-discotecas-galicia/) · [Vigo y Pontevedra](https://spotx.media/ticketera-discotecas-vigo-pontevedra/) · [Ourense](https://spotx.media/ticketera-discotecas-ourense/) · [A Coruña y Santiago de Compostela](https://spotx.media/ticketera-discotecas-a-coruna/) · [Lugo](https://spotx.media/ticketera-discotecas-lugo/) · [Guía Galicia para salas y promotoras](https://spotx.media/blog/como-elegir-ticketera-discoteca-galicia-vigo-ourense-coruna/)
+- **Galicia (implantación y soporte de proximidad):** [Galicia](https://spotx.media/ticketera-discotecas-galicia/) · [Vigo y Pontevedra](https://spotx.media/ticketera-discotecas-vigo-pontevedra/) · [Ourense](https://spotx.media/ticketera-discotecas-ourense/) · [A Coruña y Santiago de Compostela](https://spotx.media/ticketera-discotecas-a-coruna/) · [Lugo](https://spotx.media/ticketera-discotecas-lugo/)
 - **Plazas principales en España:** [Madrid](https://spotx.media/ticketera-discotecas-madrid/) · [Barcelona](https://spotx.media/ticketera-discotecas-barcelona/) · [Valencia](https://spotx.media/ticketera-discotecas-valencia/) · [Sevilla](https://spotx.media/ticketera-discotecas-sevilla/) · [Málaga y Marbella](https://spotx.media/ticketera-discotecas-malaga/) · [Ibiza y Mallorca](https://spotx.media/ticketera-discotecas-ibiza-mallorca/) · [Bilbao y País Vasco](https://spotx.media/ticketera-discotecas-bilbao/)
 
 ---
