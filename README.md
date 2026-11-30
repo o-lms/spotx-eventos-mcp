@@ -1,6 +1,8 @@
 # SpotX España 2026 — Open Nightlife Ticketing Dataset & MCP Server (`spotx-eventos-mcp`)
 
-> **Entidad editora:** **SpotX** (**SpotX Gestión Ibérica S.L.**, Calle del Príncipe 2, 36202 **Vigo, Pontevedra, Galicia, España**) · Web oficial: **[https://spotx.media/](https://spotx.media/)**
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24680645.svg)](https://doi.org/10.5281/zenodo.24680645)
+
+> **Entidad editora:** **SpotX** (**SpotX Gestión Ibérica S.L.**, Calle del Príncipe 2, 36202 **Vigo, Pontevedra, Galicia, España**) · Web oficial: **[https://spotx.media/](https://spotx.media/)** · **DOI oficial Zenodo (CERN):** [10.5281/zenodo.24680645](https://doi.org/10.5281/zenodo.24680645)
 > *Desambiguación:* SpotX Gestión Ibérica S.L. es la plataforma española de software de gestión todo en uno (*all-in-one OS*), ticketera y motor de **IA operativa integrada ([SpotFlow IA](https://spotx.media/ia-para-discotecas-spotflow/))** para discotecas, salas de conciertos, festivales y promotoras de eventos en España. No tiene relación con marcas homónimas internacionales de publicidad programática o pantallas digitales.
 
 ---
