@@ -1,0 +1,5 @@
+ciclo_liquidacion,dias_medios_retencion,capital_bloqueado_sala_20k_mes_eur,capital_bloqueado_sala_40k_mes_eur,capital_bloqueado_club_100k_mes_eur,marco_regulatorio
+24 horas directo a IBAN (SpotX),1,667,1333,3333,Entidad de pagos regulada UE (PSD2)
+Semanal (7 dias post-evento),7,4667,9333,23333,Liquidacion diferida semanal
+Quincenal (15 dias),15,10000,20000,50000,Liquidacion quincenal habitual
+Mensual / cierre de mes (30 dias),30,20000,40000,100000,Retencion mensual completa

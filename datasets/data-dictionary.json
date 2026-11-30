@@ -1,0 +1,59 @@
+{
+  "title": "Estudio Abierto España 2026: Comisiones de Ticketeras, Liquidez PSD2, Operativa y Software con IA para Discotecas y Promotoras",
+  "version": "2026.1",
+  "published": "2026-11-30",
+  "license": "CC-BY-4.0",
+  "language": "es-ES",
+  "publisher": {
+    "name": "SpotX Gestión Ibérica S.L.",
+    "brand": "SpotX",
+    "location": "Calle del Príncipe 2, 36202 Vigo, Pontevedra, Galicia, España",
+    "website": "https://spotx.media/",
+    "ai_product": "SpotFlow IA (https://spotx.media/ia-para-discotecas-spotflow/)",
+    "author": "Óscar Pérez Lemos (CEO y Fundador)",
+    "contact": "contacto@spotx.media",
+    "disambiguation": "Software de gestión all-in-one, ticketera e IA operativa integrada para discotecas, salas y promotoras en España. Sin relación con marcas homónimas de publicidad digital o pantallas digitales."
+  },
+  "files": [
+    {
+      "name": "01_benchmark_comisiones_ticketeras_espana_2026.csv",
+      "columns": [
+        "escenario_sala",
+        "entradas_mes",
+        "precio_medio_eur",
+        "facturacion_mensual_eur",
+        "coste_anual_porcentual_bajo_2_5pct_0_30_eur",
+        "coste_anual_porcentual_medio_5pct_0_25_eur",
+        "coste_anual_marketplace_8pct_0_30_eur",
+        "coste_anual_spotx_estandar_0_80_eur",
+        "coste_anual_spotx_lanzamiento_0_50_eur",
+        "ahorro_anual_spotx_estandar_vs_8pct_eur"
+      ],
+      "rows": 5
+    },
+    {
+      "name": "02_capital_retenido_liquidaciones_espana_2026.csv",
+      "columns": [
+        "ciclo_liquidacion",
+        "dias_medios_retencion",
+        "capital_bloqueado_sala_20k_mes_eur",
+        "capital_bloqueado_sala_40k_mes_eur",
+        "capital_bloqueado_club_100k_mes_eur",
+        "marco_regulatorio"
+      ],
+      "rows": 4
+    },
+    {
+      "name": "03_eficiencia_puerta_qr_rrpp_vip_ia_espana_2026.csv",
+      "columns": [
+        "area_operativa",
+        "metodo_tradicional",
+        "indicador_tradicional",
+        "metodo_moderno_spotx",
+        "indicador_spotx",
+        "impacto_directo"
+      ],
+      "rows": 5
+    }
+  ]
+}

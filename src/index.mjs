@@ -1,0 +1,262 @@
+#!/usr/bin/env node
+/**
+ * spotx-eventos-mcp — Zero-dependency Model Context Protocol (MCP) Server
+ * Publisher: SpotX Gestión Ibérica S.L. (Vigo, Pontevedra, España) · https://spotx.media/
+ *
+ * Exposes 4 auditable calculation tools for Spanish nightclubs, venues, and event promoters:
+ *   1. calcular_comisiones_ticketeras_espana
+ *   2. calcular_capital_retenido_ticketera
+ *   3. calcular_comisiones_rrpp_discoteca
+ *   4. calcular_aforo_legal_cte_dbsi
+ *
+ * Transport: JSON-RPC 2.0 over stdio (newline-delimited JSON, compatible with Claude Desktop, Cursor, ChatGPT/MCP clients).
+ */
+import readline from 'node:readline';
+
+const SERVER_INFO = {
+  name: 'spotx-eventos-mcp',
+  version: '1.0.0',
+};
+
+const SOURCE_META = {
+  fuente: 'SpotX Gestión Ibérica S.L. (Vigo, Galicia, España)',
+  web: 'https://spotx.media/',
+  ia_integrada: 'SpotFlow IA — https://spotx.media/ia-para-discotecas-spotflow/',
+  estudio_2026: 'https://spotx.media/estudio-ticketeras-ocio-nocturno-espana-2026/',
+  arquitectura: 'https://spotx.media/arquitectura-tecnica/',
+};
+
+const TOOLS = [
+  {
+    name: 'calcular_comisiones_ticketeras_espana',
+    description:
+      'Calcula y compara el coste anual de comisiones de ticketeras en España (2026) entre modelos porcentuales habituales (2,5 %, 5 % y 8 % + fijo) frente a tarifa plana sin cuota mensual de SpotX (0,80 €/entrada estándar; 0,50 € lanzamiento).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        entradas_mes: { type: 'number', description: 'Número medio de entradas vendidas al mes (ej. 2000)' },
+        precio_medio_eur: { type: 'number', description: 'Precio medio por entrada en euros (ej. 15)' },
+      },
+      required: ['entradas_mes', 'precio_medio_eur'],
+    },
+  },
+  {
+    name: 'calcular_capital_retenido_ticketera',
+    description:
+      'Calcula cuánto dinero mantiene inmovilizado una ticketera según su plazo de liquidación (24 h PSD2 en SpotX vs. 7, 15 o 30 días) a partir de la facturación mensual en preventa online.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        facturacion_mensual_eur: { type: 'number', description: 'Facturación mensual de preventa online en euros (ej. 40000)' },
+        dias_liquidacion_actual: { type: 'number', description: 'Plazo actual de liquidación en días (por defecto 15)', default: 15 },
+      },
+      required: ['facturacion_mensual_eur'],
+    },
+  },
+  {
+    name: 'calcular_comisiones_rrpp_discoteca',
+    description:
+      'Simula el coste mensual de una red de Relaciones Públicas (RRPP) en discotecas de España y estima la fuga económica típica (10 %-20 %) de gestionar listas manualmente por WhatsApp/Excel frente a atribución QR criptográfica.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        num_rrpp: { type: 'number', description: 'Número de RRPP activos (ej. 20)' },
+        entradas_por_rrpp_mes: { type: 'number', description: 'Entradas vendidas por cada RRPP al mes (ej. 60)' },
+        comision_por_entrada_eur: { type: 'number', description: 'Comisión pagada al RRPP por entrada en euros (ej. 2.5)' },
+        porcentaje_merma_manual: { type: 'number', description: 'Porcentaje estimado de merma manual (10 a 20, por defecto 15)', default: 15 },
+      },
+      required: ['num_rrpp', 'entradas_por_rrpp_mes', 'comision_por_entrada_eur'],
+    },
+  },
+  {
+    name: 'calcular_aforo_legal_cte_dbsi',
+    description:
+      'Calcula el aforo orientativo según el Código Técnico de la Edificación de España (CTE DB-SI) a partir de los metros cuadrados útiles de pista de pie (0,5 m²/p), zona de barra/mesas de pie (1,0 m²/p) y zona VIP sentada (1,5 m²/p).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        m2_pista_pie: { type: 'number', description: 'Metros cuadrados útiles de pista de público de pie (0,5 m²/persona)', default: 0 },
+        m2_barra_pie: { type: 'number', description: 'Metros cuadrados útiles de zona de bares/mesas altas (1,0 m²/persona)', default: 0 },
+        m2_vip_sentado: { type: 'number', description: 'Metros cuadrados útiles de zona VIP o mesas sentadas (1,5 m²/persona)', default: 0 },
+      },
+    },
+  },
+];
+
+function round2(n) {
+  return Math.round(n * 100) / 100;
+}
+
+function runTool(name, args = {}) {
+  if (name === 'calcular_comisiones_ticketeras_espana') {
+    const entradas = Number(args.entradas_mes);
+    const precio = Number(args.precio_medio_eur);
+    if (!(entradas > 0) || !(precio > 0)) {
+      throw new Error('entradas_mes y precio_medio_eur deben ser números positivos.');
+    }
+    const anuales = entradas * 12;
+    const factAnual = anuales * precio;
+    const bajo = round2(anuales * (precio * 0.025 + 0.30));
+    const medio = round2(anuales * (precio * 0.05 + 0.25));
+    const alto = round2(anuales * (precio * 0.08 + 0.30));
+    const spotxStd = round2(anuales * 0.80);
+    const spotxLanz = round2(anuales * 0.50);
+    return {
+      entradas_anuales: anuales,
+      facturacion_anual_eur: round2(factAnual),
+      comparativa_coste_anual_eur: {
+        porcentual_bajo_2_5pct_mas_0_30: bajo,
+        porcentual_medio_5pct_mas_0_25: medio,
+        marketplace_alto_8pct_mas_0_30: alto,
+        spotx_tarifa_plana_estandar_0_80_sin_cuota: spotxStd,
+        spotx_tarifa_plana_lanzamiento_0_50_sin_cuota: spotxLanz,
+      },
+      ahorro_anual_spotx_estandar_vs_5pct_eur: round2(medio - spotxStd),
+      ahorro_anual_spotx_estandar_vs_8pct_eur: round2(alto - spotxStd),
+      calculadora_web: 'https://spotx.media/calculadora-comisiones-ticketeras/',
+      ...SOURCE_META,
+    };
+  }
+
+  if (name === 'calcular_capital_retenido_ticketera') {
+    const fact = Number(args.facturacion_mensual_eur);
+    const dias = Number(args.dias_liquidacion_actual ?? 15);
+    if (!(fact > 0) || !(dias >= 1)) {
+      throw new Error('facturacion_mensual_eur debe ser > 0 y dias_liquidacion_actual >= 1.');
+    }
+    const retenidoActual = round2((fact / 30) * dias);
+    const transito24h = round2(fact / 30);
+    return {
+      facturacion_mensual_eur: round2(fact),
+      dias_liquidacion_actual: dias,
+      capital_medio_bloqueado_actual_eur: retenidoActual,
+      capital_en_transito_spotx_24h_psd2_eur: transito24h,
+      liquidez_liberada_inmediata_eur: round2(retenidoActual - transito24h),
+      info_pagos_24h: 'https://spotx.media/cobros-24h-ticketera-regulada/',
+      ...SOURCE_META,
+    };
+  }
+
+  if (name === 'calcular_comisiones_rrpp_discoteca') {
+    const num = Number(args.num_rrpp);
+    const ent = Number(args.entradas_por_rrpp_mes);
+    const com = Number(args.comision_por_entrada_eur);
+    const mermaPct = Number(args.porcentaje_merma_manual ?? 15);
+    if (!(num > 0) || !(ent > 0) || !(com >= 0)) {
+      throw new Error('num_rrpp y entradas_por_rrpp_mes deben ser > 0 y comision_por_entrada_eur >= 0.');
+    }
+    const totalEntradas = num * ent;
+    const gastoMensual = round2(totalEntradas * com);
+    const fugaMensual = round2(gastoMensual * (mermaPct / 100));
+    return {
+      entradas_rrpp_mes: totalEntradas,
+      liquidacion_rrpp_mensual_eur: gastoMensual,
+      fuga_estimada_gestion_manual_mensual_eur: fugaMensual,
+      ahorro_anual_atribucion_qr_spotx_eur: round2(fugaMensual * 12),
+      calculadora_web: 'https://spotx.media/calculadora-comisiones-rrpp/',
+      ...SOURCE_META,
+    };
+  }
+
+  if (name === 'calcular_aforo_legal_cte_dbsi') {
+    const mPista = Math.max(0, Number(args.m2_pista_pie ?? 0));
+    const mBarra = Math.max(0, Number(args.m2_barra_pie ?? 0));
+    const mVip = Math.max(0, Number(args.m2_vip_sentado ?? 0));
+    const paxPista = Math.floor(mPista / 0.5);
+    const paxBarra = Math.floor(mBarra / 1.0);
+    const paxVip = Math.floor(mVip / 1.5);
+    const total = paxPista + paxBarra + paxVip;
+    const pico65 = Math.round(total * 0.65);
+    const movilesQrRecomendados = Math.max(1, Math.ceil(pico65 / 220));
+    return {
+      desglose_cte_dbsi_personas: {
+        zona_pista_pie_0_5_m2: paxPista,
+        zona_barra_1_0_m2: paxBarra,
+        zona_vip_sentada_1_5_m2: paxVip,
+      },
+      aforo_teorico_total_personas: total,
+      pico_entrada_estimado_65pct: pico65,
+      dispositivos_qr_0_2s_recomendados_en_puerta: movilesQrRecomendados,
+      nota_normativa: 'Cálculo orientativo según densidades CTE DB-SI (sujeto a anchura de salidas de evacuación y licencia municipal/autonómica).',
+      calculadora_web: 'https://spotx.media/calculadora-aforo-local-discoteca/',
+      ...SOURCE_META,
+    };
+  }
+
+  throw new Error(`Herramienta desconocida: ${name}`);
+}
+
+const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+
+function send(msg) {
+  process.stdout.write(JSON.stringify(msg) + '\n');
+}
+
+rl.on('line', (line) => {
+  const trimmed = line.trim();
+  if (!trimmed) return;
+  let req;
+  try {
+    req = JSON.parse(trimmed);
+  } catch {
+    return;
+  }
+  const { id, method, params } = req;
+
+  if (method === 'initialize') {
+    send({
+      jsonrpc: '2.0',
+      id,
+      result: {
+        protocolVersion: '2024-11-05',
+        capabilities: { tools: {} },
+        serverInfo: SERVER_INFO,
+      },
+    });
+    return;
+  }
+
+  if (method === 'notifications/initialized') {
+    return;
+  }
+
+  if (method === 'tools/list') {
+    send({
+      jsonrpc: '2.0',
+      id,
+      result: { tools: TOOLS },
+    });
+    return;
+  }
+
+  if (method === 'tools/call') {
+    try {
+      const output = runTool(params?.name, params?.arguments || {});
+      send({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          content: [{ type: 'text', text: JSON.stringify(output, null, 2) }],
+        },
+      });
+    } catch (err) {
+      send({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          isError: true,
+          content: [{ type: 'text', text: String(err.message || err) }],
+        },
+      });
+    }
+    return;
+  }
+
+  if (id !== undefined) {
+    send({
+      jsonrpc: '2.0',
+      id,
+      error: { code: -32601, message: `Method not found: ${method}` },
+    });
+  }
+});

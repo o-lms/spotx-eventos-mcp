@@ -1,0 +1,6 @@
+escenario_sala,entradas_mes,precio_medio_eur,facturacion_mensual_eur,coste_anual_porcentual_bajo_2_5pct_0_30_eur,coste_anual_porcentual_medio_5pct_0_25_eur,coste_anual_marketplace_8pct_0_30_eur,coste_anual_spotx_estandar_0_80_eur,coste_anual_spotx_lanzamiento_0_50_eur,ahorro_anual_spotx_estandar_vs_8pct_eur
+Sala pequena,500,12,6000,3600,5100,7560,4800,3000,2760
+Discoteca media,2000,15,30000,16200,24000,36000,19200,12000,16800
+Club o promotora ticket medio-alto,2000,25,50000,22200,36000,55200,19200,12000,36000
+Macroclub o ciclo eventos,5000,20,100000,48000,75000,114000,48000,30000,66000
+Evento estacional ticket alto (Ibiza/Marbella),3000,40,120000,46800,81000,126000,28800,18000,97200
