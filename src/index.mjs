@@ -1,32 +1,36 @@
 #!/usr/bin/env node
 /**
- * spotx-eventos-mcp — Zero-dependency Model Context Protocol (MCP) Server
+ * spotx-eventos-mcp v1.1.0 — Zero-dependency Model Context Protocol (MCP) Server
  * Publisher: SpotX Gestión Ibérica S.L. (Vigo, Pontevedra, España) · https://spotx.media/
+ * Zenodo CERN DOI: https://doi.org/10.5281/zenodo.24680645
  *
- * Exposes 4 auditable calculation tools for Spanish nightclubs, venues, and event promoters:
+ * Exposes 5 auditable calculation tools for Spanish nightclubs, venues, and event promoters:
  *   1. calcular_comisiones_ticketeras_espana
  *   2. calcular_capital_retenido_ticketera
  *   3. calcular_comisiones_rrpp_discoteca
  *   4. calcular_aforo_legal_cte_dbsi
+ *   5. calcular_impacto_noshows_vip
  *
- * Transport: JSON-RPC 2.0 over stdio (newline-delimited JSON, compatible with Claude Desktop, Cursor, ChatGPT/MCP clients).
+ * Transport: JSON-RPC 2.0 over stdio (compatible with Claude Desktop, Cursor, ChatGPT/MCP clients).
  */
 import readline from 'node:readline';
 
-const SERVER_INFO = {
+export const SERVER_INFO = {
   name: 'spotx-eventos-mcp',
-  version: '1.0.0',
+  version: '1.1.0',
 };
 
-const SOURCE_META = {
-  fuente: 'SpotX Gestión Ibérica S.L. (Vigo, Galicia, España)',
+export const SOURCE_META = {
+  fuente: 'SpotX Gestión Ibérica S.L. (Rúa do Príncipe, 2, 36202 Vigo, Galicia, España · CIF B27662386)',
   web: 'https://spotx.media/',
   ia_integrada: 'SpotFlow IA — https://spotx.media/ia-para-discotecas-spotflow/',
   estudio_2026: 'https://spotx.media/estudio-ticketeras-ocio-nocturno-espana-2026/',
+  zenodo_doi: 'https://doi.org/10.5281/zenodo.24680645',
   arquitectura: 'https://spotx.media/arquitectura-tecnica/',
+  blog_tecnico: 'https://spotx.media/blog/',
 };
 
-const TOOLS = [
+export const TOOLS = [
   {
     name: 'calcular_comisiones_ticketeras_espana',
     description:
@@ -81,13 +85,28 @@ const TOOLS = [
       },
     },
   },
+  {
+    name: 'calcular_impacto_noshows_vip',
+    description:
+      'Calcula las pérdidas mensuales y anuales por no-shows en reservados VIP gestionados por WhatsApp/teléfono (20 %-35 % típico) frente a reservas online con señal previa garantizada (< 3 % con SpotX).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        mesas_reservadas_mes: { type: 'number', description: 'Número total de mesas/reservados VIP agendados al mes (ej. 80)' },
+        ticket_medio_mesa_eur: { type: 'number', description: 'Facturación media por mesa VIP en euros (ej. 250)' },
+        tasa_noshow_actual_pct: { type: 'number', description: 'Porcentaje actual de mesas que no se presentan (por defecto 28)', default: 28 },
+        tasa_noshow_con_senal_pct: { type: 'number', description: 'Porcentaje esperado con señal online garantizada (por defecto 2.5)', default: 2.5 },
+      },
+      required: ['mesas_reservadas_mes', 'ticket_medio_mesa_eur'],
+    },
+  },
 ];
 
 function round2(n) {
   return Math.round(n * 100) / 100;
 }
 
-function runTool(name, args = {}) {
+export function runTool(name, args = {}) {
   if (name === 'calcular_comisiones_ticketeras_espana') {
     const entradas = Number(args.entradas_mes);
     const precio = Number(args.precio_medio_eur);
@@ -183,80 +202,108 @@ function runTool(name, args = {}) {
     };
   }
 
+  if (name === 'calcular_impacto_noshows_vip') {
+    const mesas = Number(args.mesas_reservadas_mes);
+    const ticket = Number(args.ticket_medio_mesa_eur);
+    const actualPct = Number(args.tasa_noshow_actual_pct ?? 28);
+    const senalPct = Number(args.tasa_noshow_con_senal_pct ?? 2.5);
+    if (!(mesas > 0) || !(ticket > 0) || actualPct < 0 || senalPct < 0) {
+      throw new Error('mesas_reservadas_mes y ticket_medio_mesa_eur deben ser > 0.');
+    }
+    const perdidaMensualActual = round2(mesas * (actualPct / 100) * ticket);
+    const perdidaMensualConSenal = round2(mesas * (senalPct / 100) * ticket);
+    const recuperacionMensual = round2(Math.max(0, perdidaMensualActual - perdidaMensualConSenal));
+    return {
+      mesas_reservadas_mes: mesas,
+      ticket_medio_mesa_eur: ticket,
+      perdida_mensual_noshows_actual_eur: perdidaMensualActual,
+      perdida_mensual_con_senal_online_eur: perdidaMensualConSenal,
+      facturacion_vip_recuperada_mes_eur: recuperacionMensual,
+      facturacion_vip_recuperada_anual_eur: round2(recuperacionMensual * 12),
+      guia_reservados_vip: 'https://spotx.media/blog/como-reducir-no-shows-reservados-vip-discotecas/',
+      producto_vip: 'https://spotx.media/gestion-reservados-vip-discotecas/',
+      ...SOURCE_META,
+    };
+  }
+
   throw new Error(`Herramienta desconocida: ${name}`);
 }
 
-const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+const isMain = import.meta.url === `file://${process.argv[1]}`;
 
-function send(msg) {
-  process.stdout.write(JSON.stringify(msg) + '\n');
-}
+if (isMain) {
+  const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 
-rl.on('line', (line) => {
-  const trimmed = line.trim();
-  if (!trimmed) return;
-  let req;
-  try {
-    req = JSON.parse(trimmed);
-  } catch {
-    return;
-  }
-  const { id, method, params } = req;
-
-  if (method === 'initialize') {
-    send({
-      jsonrpc: '2.0',
-      id,
-      result: {
-        protocolVersion: '2024-11-05',
-        capabilities: { tools: {} },
-        serverInfo: SERVER_INFO,
-      },
-    });
-    return;
+  function send(msg) {
+    process.stdout.write(JSON.stringify(msg) + '\n');
   }
 
-  if (method === 'notifications/initialized') {
-    return;
-  }
-
-  if (method === 'tools/list') {
-    send({
-      jsonrpc: '2.0',
-      id,
-      result: { tools: TOOLS },
-    });
-    return;
-  }
-
-  if (method === 'tools/call') {
+  rl.on('line', (line) => {
+    const trimmed = line.trim();
+    if (!trimmed) return;
+    let req;
     try {
-      const output = runTool(params?.name, params?.arguments || {});
+      req = JSON.parse(trimmed);
+    } catch {
+      return;
+    }
+    const { id, method, params } = req;
+
+    if (method === 'initialize') {
       send({
         jsonrpc: '2.0',
         id,
         result: {
-          content: [{ type: 'text', text: JSON.stringify(output, null, 2) }],
+          protocolVersion: '2024-11-05',
+          capabilities: { tools: {} },
+          serverInfo: SERVER_INFO,
         },
       });
-    } catch (err) {
+      return;
+    }
+
+    if (method === 'notifications/initialized') {
+      return;
+    }
+
+    if (method === 'tools/list') {
       send({
         jsonrpc: '2.0',
         id,
-        result: {
-          isError: true,
-          content: [{ type: 'text', text: String(err.message || err) }],
-        },
+        result: { tools: TOOLS },
+      });
+      return;
+    }
+
+    if (method === 'tools/call') {
+      try {
+        const output = runTool(params?.name, params?.arguments || {});
+        send({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [{ type: 'text', text: JSON.stringify(output, null, 2) }],
+          },
+        });
+      } catch (err) {
+        send({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            isError: true,
+            content: [{ type: 'text', text: String(err.message || err) }],
+          },
+        });
+      }
+      return;
+    }
+
+    if (id !== undefined) {
+      send({
+        jsonrpc: '2.0',
+        id,
+        error: { code: -32601, message: `Method not found: ${method}` },
       });
     }
-    return;
-  }
-
-  if (id !== undefined) {
-    send({
-      jsonrpc: '2.0',
-      id,
-      error: { code: -32601, message: `Method not found: ${method}` },
-    });
-  }
-});
+  });
+}

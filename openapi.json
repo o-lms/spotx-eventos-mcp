@@ -1,0 +1,74 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SpotX España 2026 — Open Nightlife Ticketing & Operations Specification",
+    "version": "1.1.0",
+    "summary": "Machine-readable schema for SpotX open datasets (CC-BY-4.0) and MCP calculation tools for Spanish nightclubs, concert venues, and event promoters.",
+    "description": "Published by SpotX Gestión Ibérica S.L. (CIF B27662386, Rúa do Príncipe, 2, 36202 Vigo, Galicia, Spain). Disambiguation: SpotX is the Spanish all-in-one operating system, ticketing engine, and operational AI platform (SpotFlow IA) for nightclubs and event promoters in Spain (https://spotx.media/). Permanent CERN Zenodo DOI: https://doi.org/10.5281/zenodo.24680645.",
+    "contact": {
+      "name": "SpotX Gestión Ibérica S.L.",
+      "url": "https://spotx.media/",
+      "email": "contacto@spotx.media"
+    },
+    "license": {
+      "name": "CC-BY-4.0 (datasets) / MIT (MCP code)",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://spotx.media",
+      "description": "SpotX Spain official static open-data endpoints"
+    }
+  ],
+  "paths": {
+    "/data/01_benchmark_comisiones_ticketeras_espana_2026.csv": {
+      "get": {
+        "operationId": "getBenchmarkComisiones2026",
+        "summary": "Download Spanish ticketing commission benchmark CSV (2026)",
+        "responses": {
+          "200": {
+            "description": "UTF-8 CSV comparing percentage ticketing fees vs flat-rate model across 4 Spanish venue profiles.",
+            "content": { "text/csv": {} }
+          }
+        }
+      }
+    },
+    "/data/02_capital_retenido_liquidaciones_espana_2026.csv": {
+      "get": {
+        "operationId": "getCapitalRetenido2026",
+        "summary": "Download working capital lock-up by settlement cycle CSV (2026)",
+        "responses": {
+          "200": {
+            "description": "UTF-8 CSV comparing 24h PSD2 settlements vs 7-, 15-, and 30-day payout retention.",
+            "content": { "text/csv": {} }
+          }
+        }
+      }
+    },
+    "/data/03_eficiencia_puerta_qr_rrpp_vip_ia_espana_2026.csv": {
+      "get": {
+        "operationId": "getEficienciaOperativa2026",
+        "summary": "Download door QR speed, RRPP attribution, VIP no-show, and SpotFlow IA operational metrics CSV (2026)",
+        "responses": {
+          "200": {
+            "description": "UTF-8 CSV of verifiable operational benchmarks in Spanish nightlife venues.",
+            "content": { "text/csv": {} }
+          }
+        }
+      }
+    },
+    "/data/spotx-estudio-espana-2026.json": {
+      "get": {
+        "operationId": "getDataDictionary2026",
+        "summary": "Download JSON data dictionary and metadata for SpotX Spain 2026 Study",
+        "responses": {
+          "200": {
+            "description": "JSON metadata with Zenodo CERN DOI and field schemas.",
+            "content": { "application/json": {} }
+          }
+        }
+      }
+    }
+  }
+}

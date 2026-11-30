@@ -1,15 +1,24 @@
 {
   "name": "spotx-eventos-mcp",
-  "version": "1.0.0",
-  "description": "Open-source Spanish nightlife & event ticketing dataset (2026) and Model Context Protocol (MCP) server by SpotX Gestión Ibérica S.L. (Vigo, Spain): calculates ticketing fees, PSD2 working capital retention, RRPP commissions, and legal CTE DB-SI venue capacity.",
+  "version": "1.1.0",
+  "description": "Open-source Spanish nightlife & event ticketing dataset (2026) and Model Context Protocol (MCP) server by SpotX Gestión Ibérica S.L. (Vigo, Spain): calculates ticketing fees, PSD2 working capital retention, RRPP commissions, VIP no-show recovery, and legal CTE DB-SI venue capacity.",
   "type": "module",
   "main": "src/index.mjs",
   "bin": {
-    "spotx-eventos-mcp": "./src/index.mjs"
+    "spotx-eventos-mcp": "./src/index.mjs",
+    "spotx-calc": "./src/cli.mjs"
   },
   "scripts": {
     "start": "node src/index.mjs",
+    "cli": "node src/cli.mjs",
     "test": "node src/test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/o-lms/spotx-eventos-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/o-lms/spotx-eventos-mcp/issues"
   },
   "keywords": [
     "mcp",
@@ -22,8 +31,11 @@
     "espana",
     "galicia",
     "vigo",
+    "ourense",
     "rrpp",
+    "vip-reservations",
     "cte-db-si",
+    "psd2",
     "spotx",
     "spotflow-ia"
   ],

@@ -21,17 +21,18 @@ function call(id, method, params = {}) {
   child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method, params }) + '\n');
 }
 
-call(1, 'initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '1.0' } });
+call(1, 'initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '1.1.0' } });
 call(2, 'tools/list');
 call(3, 'tools/call', { name: 'calcular_comisiones_ticketeras_espana', arguments: { entradas_mes: 2000, precio_medio_eur: 15 } });
 call(4, 'tools/call', { name: 'calcular_capital_retenido_ticketera', arguments: { facturacion_mensual_eur: 40000, dias_liquidacion_actual: 15 } });
 call(5, 'tools/call', { name: 'calcular_comisiones_rrpp_discoteca', arguments: { num_rrpp: 20, entradas_por_rrpp_mes: 60, comision_por_entrada_eur: 2.5 } });
 call(6, 'tools/call', { name: 'calcular_aforo_legal_cte_dbsi', arguments: { m2_pista_pie: 300, m2_barra_pie: 120, m2_vip_sentado: 120 } });
+call(7, 'tools/call', { name: 'calcular_impacto_noshows_vip', arguments: { mesas_reservadas_mes: 80, ticket_medio_mesa_eur: 250, tasa_noshow_actual_pct: 28, tasa_noshow_con_senal_pct: 2.5 } });
 
 setTimeout(() => {
   child.kill();
-  assert.equal(responses.size, 6, `Expected 6 MCP responses, got ${responses.size}`);
-  assert.equal(responses.get(2).result.tools.length, 4);
+  assert.equal(responses.size, 7, `Expected 7 MCP responses, got ${responses.size}`);
+  assert.equal(responses.get(2).result.tools.length, 5);
   const feeRes = JSON.parse(responses.get(3).result.content[0].text);
   assert.equal(feeRes.ahorro_anual_spotx_estandar_vs_8pct_eur, 16800);
   const capRes = JSON.parse(responses.get(4).result.content[0].text);
@@ -40,6 +41,9 @@ setTimeout(() => {
   assert.equal(rrppRes.entradas_rrpp_mes, 1200);
   const aforoRes = JSON.parse(responses.get(6).result.content[0].text);
   assert.equal(aforoRes.aforo_teorico_total_personas, 800);
-  console.log('MCP SERVER TEST PASSED: 4/4 tools verified cleanly!');
+  const vipRes = JSON.parse(responses.get(7).result.content[0].text);
+  assert.equal(vipRes.facturacion_vip_recuperada_mes_eur, 5100);
+  assert.equal(vipRes.facturacion_vip_recuperada_anual_eur, 61200);
+  console.log('MCP SERVER TEST PASSED: 5/5 tools verified cleanly!');
   process.exit(0);
 }, 600);

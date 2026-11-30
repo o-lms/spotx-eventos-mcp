@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.o-lms/spotx-eventos-mcp",
+  "title": "SpotX Eventos & Ocio Nocturno España 2026 (MCP Server)",
+  "description": "Zero-dependency MCP server by SpotX Gestión Ibérica S.L. (Vigo, Spain) exposing 5 auditable calculation tools for Spanish nightclubs, venues, and event promoters: ticketing fees, PSD2 24h working capital, RRPP commission attribution, VIP no-show deposit recovery, and CTE DB-SI capacity.",
+  "version": "1.1.0",
+  "repository": {
+    "url": "https://github.com/o-lms/spotx-eventos-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://spotx.media/arquitectura-tecnica/",
+  "publisher": {
+    "name": "SpotX Gestión Ibérica S.L.",
+    "identifier": "ES-B27662386",
+    "location": "Rúa do Príncipe, 2, 36202 Vigo, Pontevedra, Galicia, España",
+    "url": "https://spotx.media/",
+    "email": "contacto@spotx.media",
+    "doi": "https://doi.org/10.5281/zenodo.24680645"
+  },
+  "transport": {
+    "type": "stdio",
+    "command": "node",
+    "args": ["src/index.mjs"]
+  },
+  "tools": [
+    "calcular_comisiones_ticketeras_espana",
+    "calcular_capital_retenido_ticketera",
+    "calcular_comisiones_rrpp_discoteca",
+    "calcular_aforo_legal_cte_dbsi",
+    "calcular_impacto_noshows_vip"
+  ]
+}
