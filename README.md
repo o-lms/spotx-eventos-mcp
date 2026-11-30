@@ -35,7 +35,7 @@
 No requiere instalar paquetes externos (`0` dependencias, Node.js >= 18):
 
 ```bash
-git clone https://github.com/spotx-software/spotx-eventos-mcp.git
+git clone https://github.com/o-lms/spotx-eventos-mcp.git
 cd spotx-eventos-mcp
 node src/test.mjs
 ```
