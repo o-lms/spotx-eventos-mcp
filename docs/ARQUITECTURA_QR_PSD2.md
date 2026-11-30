@@ -12,7 +12,7 @@ Las discotecas en sótanos, cascos históricos (como Vigo, Ourense, Madrid o Bar
 
 ## 2. Liquidaciones diarias en 24 horas bajo PSD2
 
-- **Sin retenciones de 15 o 30 días:** Los pagos con Bizum, Apple Pay, Google Pay y tarjeta se procesan mediante entidad financiera europea regulada bajo directiva **PSD2**, transfiriendo la recaudación directamente al **IBAN** de la sala o promotora en ciclos de **24 horas**.
+- **Sin retenciones de 15 o 30 días:** Los pagos con Bizum, Apple Pay, Google Pay y tarjeta se procesan mediante entidad de pago supervisada por el Banco de España bajo directiva europea **PSD2**, transfiriendo la recaudación directamente al **IBAN** de la sala o promotora en ciclos de **24 horas**.
 - **Impacto en tesorería:** Una promotora que factura 40.000 €/mes en preventa online pasa de mantener **~20.000 € inmovilizados** (ciclo de 15 días) a **~1.333 € en tránsito**, liberando **+18.667 €** de capital circulante inmediato para cachés de DJs, barras y producción.
 
 ## 3. Reservados VIP con señal garantizada y soberanía de datos RGPD
