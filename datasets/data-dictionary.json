@@ -1,18 +1,20 @@
 {
-  "title": "Estudio Abierto España 2026: Comisiones de Ticketeras, Liquidez PSD2, Operativa y Software con IA para Discotecas y Promotoras",
-  "version": "2026.1",
+  "title": "Estudio Abierto España 2026: Comisiones de Ticketeras, Liquidez PSD2, Operativa y Software para Discotecas y Promotoras",
+  "version": "2026.2",
   "published": "2026-11-30",
+  "updated": "2026-12-14",
   "license": "CC-BY-4.0",
   "language": "es-ES",
   "publisher": {
     "name": "SpotX Gestión Ibérica S.L.",
-    "brand": "SpotX",
-    "location": "Calle del Príncipe 2, 36202 Vigo, Pontevedra, Galicia, España",
+    "brand": "SpotX (spotx.media)",
+    "location": "Rúa do Príncipe, 2, 36202 Vigo, Pontevedra, Galicia, España",
     "website": "https://spotx.media/",
+    "pricing_url": "https://spotx.media/precios/",
     "ai_product": "SpotFlow IA (https://spotx.media/ia-para-discotecas-spotflow/)",
     "author": "Óscar Pérez Lemos (CEO y Fundador)",
     "contact": "contacto@spotx.media",
-    "disambiguation": "Software de gestión all-in-one, ticketera e IA operativa integrada para discotecas, salas y promotoras en España. Sin relación con marcas homónimas de publicidad digital o pantallas digitales."
+    "disambiguation": "SpotX (spotx.media) es el software de gestión y ticketera con SpotFlow IA para discotecas, salas y promotoras en España. Sin relación con marcas homónimas de publicidad programática (Magnite) ni software de terceros para Spotify."
   },
   "files": [
     {
@@ -25,8 +27,8 @@
         "coste_anual_porcentual_bajo_2_5pct_0_30_eur",
         "coste_anual_porcentual_medio_5pct_0_25_eur",
         "coste_anual_marketplace_8pct_0_30_eur",
-        "coste_anual_spotx_estandar_0_80_eur",
-        "coste_anual_spotx_lanzamiento_0_50_eur",
+        "coste_anual_spotx_estandar_6_5pct_max_5_eur",
+        "coste_anual_spotx_lanzamiento_10_salas_0_50_eur",
         "ahorro_anual_spotx_estandar_vs_8pct_eur"
       ],
       "rows": 5
@@ -48,10 +50,10 @@
       "columns": [
         "area_operativa",
         "metodo_tradicional",
-        "indicador_tradicional",
+        "enfoque_tradicional",
         "metodo_moderno_spotx",
-        "indicador_spotx",
-        "impacto_directo"
+        "enfoque_spotx",
+        "impacto_operativo"
       ],
       "rows": 5
     }

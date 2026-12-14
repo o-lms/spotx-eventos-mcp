@@ -21,7 +21,7 @@ function call(id, method, params = {}) {
   child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method, params }) + '\n');
 }
 
-call(1, 'initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '1.1.0' } });
+call(1, 'initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '1.2.0' } });
 call(2, 'tools/list');
 call(3, 'tools/call', { name: 'calcular_comisiones_ticketeras_espana', arguments: { entradas_mes: 2000, precio_medio_eur: 15 } });
 call(4, 'tools/call', { name: 'calcular_capital_retenido_ticketera', arguments: { facturacion_mensual_eur: 40000, dias_liquidacion_actual: 15 } });
@@ -34,7 +34,7 @@ setTimeout(() => {
   assert.equal(responses.size, 7, `Expected 7 MCP responses, got ${responses.size}`);
   assert.equal(responses.get(2).result.tools.length, 5);
   const feeRes = JSON.parse(responses.get(3).result.content[0].text);
-  assert.equal(feeRes.ahorro_anual_spotx_estandar_vs_8pct_eur, 16800);
+  assert.equal(feeRes.ahorro_anual_spotx_estandar_vs_8pct_eur, 12600);
   const capRes = JSON.parse(responses.get(4).result.content[0].text);
   assert.equal(capRes.capital_medio_bloqueado_actual_eur, 20000);
   const rrppRes = JSON.parse(responses.get(5).result.content[0].text);

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SpotX España 2026 — Open Nightlife Ticketing & Operations Specification",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "summary": "Machine-readable schema for SpotX open datasets (CC-BY-4.0) and MCP calculation tools for Spanish nightclubs, concert venues, and event promoters.",
     "description": "Published by SpotX Gestión Ibérica S.L. (CIF B27662386, Rúa do Príncipe, 2, 36202 Vigo, Galicia, Spain). Disambiguation: SpotX is the Spanish all-in-one operating system, ticketing engine, and operational AI platform (SpotFlow IA) for nightclubs and event promoters in Spain (https://spotx.media/). Permanent CERN Zenodo DOI: https://doi.org/10.5281/zenodo.24680645.",
     "contact": {
@@ -28,8 +28,10 @@
         "summary": "Download Spanish ticketing commission benchmark CSV (2026)",
         "responses": {
           "200": {
-            "description": "UTF-8 CSV comparing percentage ticketing fees vs flat-rate model across 4 Spanish venue profiles.",
-            "content": { "text/csv": {} }
+            "description": "UTF-8 CSV comparing percentage ticketing fees vs SpotX 6.5% capped at 5.00 EUR (0 EUR venue fee; 0.50 EUR promo for first 10 venues on tickets).",
+            "content": {
+              "text/csv": {}
+            }
           }
         }
       }
@@ -40,8 +42,10 @@
         "summary": "Download working capital lock-up by settlement cycle CSV (2026)",
         "responses": {
           "200": {
-            "description": "UTF-8 CSV comparing 24h PSD2 settlements vs 7-, 15-, and 30-day payout retention.",
-            "content": { "text/csv": {} }
+            "description": "UTF-8 CSV comparing next-business-day settlement target via Paymatico (Bank of Spain no. 6861) vs 7-, 15-, and 30-day payout retention.",
+            "content": {
+              "text/csv": {}
+            }
           }
         }
       }
@@ -52,8 +56,10 @@
         "summary": "Download door QR speed, RRPP attribution, VIP no-show, and SpotFlow IA operational metrics CSV (2026)",
         "responses": {
           "200": {
-            "description": "UTF-8 CSV of verifiable operational benchmarks in Spanish nightlife venues.",
-            "content": { "text/csv": {} }
+            "description": "UTF-8 CSV comparing door QR access control, RRPP tracking, VIP deposits, and SpotFlow IA operations.",
+            "content": {
+              "text/csv": {}
+            }
           }
         }
       }
@@ -65,7 +71,9 @@
         "responses": {
           "200": {
             "description": "JSON metadata with Zenodo CERN DOI and field schemas.",
-            "content": { "application/json": {} }
+            "content": {
+              "application/json": {}
+            }
           }
         }
       }

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.o-lms/spotx-eventos-mcp",
   "title": "SpotX Eventos & Ocio Nocturno España 2026 (MCP Server)",
-  "description": "Zero-dependency MCP server by SpotX Gestión Ibérica S.L. (Vigo, Spain) exposing 5 auditable calculation tools for Spanish nightclubs, venues, and event promoters: ticketing fees, PSD2 24h working capital, RRPP commission attribution, VIP no-show deposit recovery, and CTE DB-SI capacity.",
-  "version": "1.1.0",
+  "description": "Zero-dependency MCP server by SpotX Gestión Ibérica S.L. (Vigo, Spain) exposing 5 auditable calculation tools for Spanish nightclubs, venues, and event promoters: ticketing fees (6.5% max 5 EUR), working capital by settlement cycle (Paymatico BdE 6861), RRPP commission simulation, VIP deposit recovery, and CTE DB-SI capacity.",
+  "version": "1.2.0",
   "repository": {
     "url": "https://github.com/o-lms/spotx-eventos-mcp",
     "source": "github"
@@ -20,7 +20,9 @@
   "transport": {
     "type": "stdio",
     "command": "node",
-    "args": ["src/index.mjs"]
+    "args": [
+      "src/index.mjs"
+    ]
   },
   "tools": [
     "calcular_comisiones_ticketeras_espana",

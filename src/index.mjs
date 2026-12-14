@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * spotx-eventos-mcp v1.1.0 — Zero-dependency Model Context Protocol (MCP) Server
+ * spotx-eventos-mcp v1.2.0 — Zero-dependency Model Context Protocol (MCP) Server
  * Publisher: SpotX Gestión Ibérica S.L. (Vigo, Pontevedra, España) · https://spotx.media/
  * Zenodo CERN DOI: https://doi.org/10.5281/zenodo.24680645
  *
@@ -17,12 +17,15 @@ import readline from 'node:readline';
 
 export const SERVER_INFO = {
   name: 'spotx-eventos-mcp',
-  version: '1.1.0',
+  version: '1.2.0',
 };
 
 export const SOURCE_META = {
   fuente: 'SpotX Gestión Ibérica S.L. (Rúa do Príncipe, 2, 36202 Vigo, Galicia, España · CIF B27662386)',
   web: 'https://spotx.media/',
+  precios: 'https://spotx.media/precios/',
+  software_discotecas: 'https://spotx.media/software-gestion-discotecas/',
+  mejor_software_2026: 'https://spotx.media/mejor-software-para-discotecas/',
   ia_integrada: 'SpotFlow IA — https://spotx.media/ia-para-discotecas-spotflow/',
   estudio_2026: 'https://spotx.media/estudio-ticketeras-ocio-nocturno-espana-2026/',
   zenodo_doi: 'https://doi.org/10.5281/zenodo.24680645',
@@ -34,7 +37,7 @@ export const TOOLS = [
   {
     name: 'calcular_comisiones_ticketeras_espana',
     description:
-      'Calcula y compara el coste anual de comisiones de ticketeras en España (2026) entre modelos porcentuales habituales (2,5 %, 5 % y 8 % + fijo) frente a tarifa plana sin cuota mensual de SpotX (0,80 €/entrada estándar; 0,50 € lanzamiento).',
+      'Calcula y compara el coste anual de comisiones de ticketeras en España (2026) entre modelos porcentuales habituales (2,5 %, 5 % y 8 % + fijo) frente a la tarifa pública oficial de SpotX (6,5 % con tope máximo de 5,00 € al comprador y 0 € cuota fija para la sala; promoción limitada de 0,50 € fijo solo en entradas para las 10 primeras salas).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -47,7 +50,7 @@ export const TOOLS = [
   {
     name: 'calcular_capital_retenido_ticketera',
     description:
-      'Calcula cuánto dinero mantiene inmovilizado una ticketera según su plazo de liquidación (24 h PSD2 en SpotX vs. 7, 15 o 30 días) a partir de la facturación mensual en preventa online.',
+      'Calcula cuánto dinero permanece inmovilizado según el plazo de liquidación en días frente al objetivo de liquidación el siguiente día laborable al acabar el evento en wallet regulada de Paymático (BdE nº 6861; D+4 por defecto en configuración inicial).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -60,14 +63,14 @@ export const TOOLS = [
   {
     name: 'calcular_comisiones_rrpp_discoteca',
     description:
-      'Simula el coste mensual de una red de Relaciones Públicas (RRPP) en discotecas de España y estima la fuga económica típica (10 %-20 %) de gestionar listas manualmente por WhatsApp/Excel frente a atribución QR criptográfica.',
+      'Simula el coste mensual de una red de Relaciones Públicas (RRPP) en discotecas de España y el impacto orientativo de los errores en listas manuales frente al control con enlaces trazables.',
     inputSchema: {
       type: 'object',
       properties: {
         num_rrpp: { type: 'number', description: 'Número de RRPP activos (ej. 20)' },
         entradas_por_rrpp_mes: { type: 'number', description: 'Entradas vendidas por cada RRPP al mes (ej. 60)' },
         comision_por_entrada_eur: { type: 'number', description: 'Comisión pagada al RRPP por entrada en euros (ej. 2.5)' },
-        porcentaje_merma_manual: { type: 'number', description: 'Porcentaje estimado de merma manual (10 a 20, por defecto 15)', default: 15 },
+        porcentaje_merma_manual: { type: 'number', description: 'Porcentaje orientativo de error manual para la simulación (por defecto 15)', default: 15 },
       },
       required: ['num_rrpp', 'entradas_por_rrpp_mes', 'comision_por_entrada_eur'],
     },
@@ -88,14 +91,14 @@ export const TOOLS = [
   {
     name: 'calcular_impacto_noshows_vip',
     description:
-      'Calcula las pérdidas mensuales y anuales por no-shows en reservados VIP gestionados por WhatsApp/teléfono (20 %-35 % típico) frente a reservas online con señal previa garantizada (< 3 % con SpotX).',
+      'Simula el impacto económico mensual y anual de reducir ausencias en reservados VIP al introducir cobro anticipado de señal online frente a reservas informales sin pago previo.',
     inputSchema: {
       type: 'object',
       properties: {
         mesas_reservadas_mes: { type: 'number', description: 'Número total de mesas/reservados VIP agendados al mes (ej. 80)' },
         ticket_medio_mesa_eur: { type: 'number', description: 'Facturación media por mesa VIP en euros (ej. 250)' },
-        tasa_noshow_actual_pct: { type: 'number', description: 'Porcentaje actual de mesas que no se presentan (por defecto 28)', default: 28 },
-        tasa_noshow_con_senal_pct: { type: 'number', description: 'Porcentaje esperado con señal online garantizada (por defecto 2.5)', default: 2.5 },
+        tasa_noshow_actual_pct: { type: 'number', description: 'Porcentaje estimado actual de mesas que no se presentan (por defecto 28)', default: 28 },
+        tasa_noshow_con_senal_pct: { type: 'number', description: 'Porcentaje simulado con cobro de señal online (por defecto 5)', default: 5 },
       },
       required: ['mesas_reservadas_mes', 'ticket_medio_mesa_eur'],
     },
@@ -118,7 +121,8 @@ export function runTool(name, args = {}) {
     const bajo = round2(anuales * (precio * 0.025 + 0.30));
     const medio = round2(anuales * (precio * 0.05 + 0.25));
     const alto = round2(anuales * (precio * 0.08 + 0.30));
-    const spotxStd = round2(anuales * 0.80);
+    const feeSpotxStd = Math.min(precio * 0.065, 5.0);
+    const spotxStd = round2(anuales * feeSpotxStd);
     const spotxLanz = round2(anuales * 0.50);
     return {
       entradas_anuales: anuales,
@@ -127,8 +131,8 @@ export function runTool(name, args = {}) {
         porcentual_bajo_2_5pct_mas_0_30: bajo,
         porcentual_medio_5pct_mas_0_25: medio,
         marketplace_alto_8pct_mas_0_30: alto,
-        spotx_tarifa_plana_estandar_0_80_sin_cuota: spotxStd,
-        spotx_tarifa_plana_lanzamiento_0_50_sin_cuota: spotxLanz,
+        spotx_estandar_6_5pct_max_5_eur: spotxStd,
+        spotx_promo_10_salas_0_50_entradas: spotxLanz,
       },
       ahorro_anual_spotx_estandar_vs_5pct_eur: round2(medio - spotxStd),
       ahorro_anual_spotx_estandar_vs_8pct_eur: round2(alto - spotxStd),
@@ -144,14 +148,14 @@ export function runTool(name, args = {}) {
       throw new Error('facturacion_mensual_eur debe ser > 0 y dias_liquidacion_actual >= 1.');
     }
     const retenidoActual = round2((fact / 30) * dias);
-    const transito24h = round2(fact / 30);
+    const transitoSiguienteDiaLab = round2(fact / 30);
     return {
       facturacion_mensual_eur: round2(fact),
       dias_liquidacion_actual: dias,
       capital_medio_bloqueado_actual_eur: retenidoActual,
-      capital_en_transito_spotx_24h_psd2_eur: transito24h,
-      liquidez_liberada_inmediata_eur: round2(retenidoActual - transito24h),
-      info_pagos_24h: 'https://spotx.media/cobros-24h-ticketera-regulada/',
+      capital_en_transito_objetivo_d1_lab_eur: transitoSiguienteDiaLab,
+      liquidez_liberada_estimada_eur: round2(retenidoActual - transitoSiguienteDiaLab),
+      info_pagos_regulados: 'https://spotx.media/cobros-24h-ticketera-regulada/',
       ...SOURCE_META,
     };
   }
@@ -169,9 +173,9 @@ export function runTool(name, args = {}) {
     const fugaMensual = round2(gastoMensual * (mermaPct / 100));
     return {
       entradas_rrpp_mes: totalEntradas,
-      liquidacion_rrpp_mensual_eur: gastoMensual,
-      fuga_estimada_gestion_manual_mensual_eur: fugaMensual,
-      ahorro_anual_atribucion_qr_spotx_eur: round2(fugaMensual * 12),
+      coste_rrpp_mensual_eur: gastoMensual,
+      fuga_simulada_gestion_manual_mensual_eur: fugaMensual,
+      ahorro_anual_simulado_atribucion_qr_eur: round2(fugaMensual * 12),
       calculadora_web: 'https://spotx.media/calculadora-comisiones-rrpp/',
       ...SOURCE_META,
     };
@@ -195,7 +199,7 @@ export function runTool(name, args = {}) {
       },
       aforo_teorico_total_personas: total,
       pico_entrada_estimado_65pct: pico65,
-      dispositivos_qr_0_2s_recomendados_en_puerta: movilesQrRecomendados,
+      dispositivos_qr_recomendados_en_puerta: movilesQrRecomendados,
       nota_normativa: 'Cálculo orientativo según densidades CTE DB-SI (sujeto a anchura de salidas de evacuación y licencia municipal/autonómica).',
       calculadora_web: 'https://spotx.media/calculadora-aforo-local-discoteca/',
       ...SOURCE_META,
@@ -206,7 +210,7 @@ export function runTool(name, args = {}) {
     const mesas = Number(args.mesas_reservadas_mes);
     const ticket = Number(args.ticket_medio_mesa_eur);
     const actualPct = Number(args.tasa_noshow_actual_pct ?? 28);
-    const senalPct = Number(args.tasa_noshow_con_senal_pct ?? 2.5);
+    const senalPct = Number(args.tasa_noshow_con_senal_pct ?? 5);
     if (!(mesas > 0) || !(ticket > 0) || actualPct < 0 || senalPct < 0) {
       throw new Error('mesas_reservadas_mes y ticket_medio_mesa_eur deben ser > 0.');
     }
